@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مؤقت ومنبه BMW الرياضي | الساعة، الأذان، ووضع الدراسة</title>
+    <!-- خطوط عربية وأرقام واضحة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    animation: {
+                        'pulse-fast': 'pulse 0.6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'shake': 'shake 0.35s infinite',
+                        'fade-in': 'fadeIn 0.25s ease-out forwards',
+                    },
+                    keyframes: {
+                        shake: {
+                            '0%, 100%': { transform: 'translateX(0)' },
+                            '25%': { transform: 'translateX(-6px) rotate(-1deg)' },
+                            '75%': { transform: 'translateX(6px) rotate(1deg)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(8px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #050810;
+            /* خلفية عالية الدقة والوضوح لسيارة BMW M4 رياضية داكنة */
+            background-image: linear-gradient(to bottom, rgba(5, 8, 16, 0.16), rgba(5, 8, 16, 0.42)),
+                              url('https://images.unsplash.com/photo-1617531653332-bd46c24f2068?auto=format&fit=crop&w=1920&q=92');
+            background-size: cover;
+            background-position: center center;
+            background-attachment: fixed;
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* بطاقات زجاجية فائقة الشفافية لإبقاء سيارة BMW واضحة تماماً */
+        .ultra-glass {
+            background: rgba(10, 16, 30, 0.32);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+        }
+
+        .ultra-glass-card {
+            background: rgba(10, 16, 30, 0.32);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+            transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .ultra-glass-card:hover {
+            background: rgba(15, 23, 42, 0.58);
+            border-color: rgba(56, 189, 248, 0.8);
+            transform: translateY(-4px);
+            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55), 0 0 22px rgba(56, 189, 248, 0.28);
+        }
+
+        /* وضع الدراسة الهادئ والمركّز */
+        .study-focus-card {
+            background: rgba(8, 14, 28, 0.72);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1.5px solid rgba(56, 189, 248, 0.55);
+            box-shadow: 0 0 45px rgba(14, 165, 233, 0.25);
+        }
+
+        .glass-input {
+            background: rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #fff;
+            transition: all 0.2s ease;
+        }
+
+        .glass-input:focus {
+            outline: none;
+            border-color: #38bdf8;
+            box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
+        }
+
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .text-glow {
+            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
+        }
+
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.2);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(56, 189, 248, 0.6);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-sky-500 selection:text-white flex flex-col justify-between min-h-screen">
+
+    <!-- ==========================================================================
+         شاشة التنبيه والأذان فائقة الصوت (تظهر فوق جميع الشاشات عند الرنين)
+         ========================================================================== -->
+    <div id="alarm-banner" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex flex-col items-center justify-center p-5 text-center">
+        <div id="alarm-banner-box" class="max-w-md w-full bg-slate-950/95 border-2 border-red-500 rounded-3xl p-7 shadow-[0_0_90px_rgba(239,68,68,0.9)] animate-shake">
+            <div id="alarm-banner-icon-bg" class="w-20 h-20 mx-auto mb-5 rounded-full bg-red-600 flex items-center justify-center shadow-[0_0_40px_rgba(239,68,68,1)] animate-ping">
+                <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+                </svg>
+            </div>
+            <h2 id="alarm-banner-title" class="text-3xl font-black text-white mb-2">انتهى الوقت!</h2>
+            <p id="alarm-banner-subtitle" class="text-red-300 text-base mb-7 font-bold">تنبيه صوتي فائق القوة</p>
+
+            <button onclick="stopAllAudioAlerts()" class="w-full py-4 px-6 bg-gradient-to-r from-red-600 via-red-500 to-orange-600 hover:from-red-500 hover:to-orange-500 text-white font-black text-xl rounded-2xl shadow-[0_10px_35px_rgba(239,68,68,0.85)] transform active:scale-95 transition-all cursor-pointer border-2 border-white/40">
+                🛑 إيقاف الصوت فوراً
+            </button>
+        </div>
+    </div>
+
+    <!-- الحاوية الرئيسية -->
+    <div class="max-w-4xl w-full mx-auto px-3 sm:px-6 py-3 sm:py-5 flex-1 flex flex-col justify-center">
+
+        <!-- ==========================================================================
+             الشريط العلوي (شعار BMW M + دخول Google + الإشعارات + إبقاء الشاشة + الصوت)
+             ========================================================================== -->
+        <header class="flex flex-wrap items-center justify-between gap-2.5 mb-5 ultra-glass rounded-2xl px-4 py-2.5">
+            <div class="flex items-center gap-2.5">
+                <!-- ألوان BMW M الثلاثة -->
+                <div class="flex h-8 w-3 rounded-md overflow-hidden shadow border border-white/25">
+                    <div class="w-1/3 bg-[#0066B1]"></div>
+                    <div class="w-1/3 bg-[#1E1E5A]"></div>
+                    <div class="w-1/3 bg-[#E21A22]"></div>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-base sm:text-lg font-black text-white text-glow">مؤقت ومنبه BMW الرياضي</h1>
+                        <span class="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-300 bg-emerald-950/80 border border-emerald-500/40 px-2 py-0.5 rounded-full">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                            نشط بالخلفية
+                        </span>
+                    </div>
+                    <p class="text-[11px] text-gray-200 font-semibold">
+                        دراسة اليوم: <span id="header-study-today" class="text-sky-300 font-bold">0 د</span> •
+                        الأسبوع: <span id="header-study-week" class="text-amber-300 font-bold">0 د</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- أزرار التحكم السريع + تسجيل الدخول بحساب Google -->
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <div id="google-auth-container" class="flex items-center gap-1.5">
+                    <button id="google-login-btn" onclick="signInWithGoogleAccount()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white text-slate-900 hover:bg-gray-100 font-extrabold text-xs shadow transition-all cursor-pointer active:scale-95">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24">
+                            <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
+                            <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/>
+                            <path fill="#FBBC05" d="M5.3 14.8c-.2-.7-.4-1.5-.4-2.3s.2-1.6.4-2.3L1.6 7.4C.6 9.4 0 11.6 0 14s.6 4.6 1.6 6.6l3.7-2.8z"/>
+                            <path fill="#34A853" d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 19.9 7.4 23 12 23z"/>
+                        </svg>
+                        <span>دخول Google</span>
+                    </button>
+
+                    <div id="google-user-badge" class="hidden items-center gap-2 bg-slate-900/80 border border-sky-400/40 px-2.5 py-1 rounded-xl">
+                        <img id="google-user-avatar" src="https://placehold.co/32x32/0284c7/ffffff?text=U" onerror="this.src='https://placehold.co/32x32/0284c7/ffffff?text=U'" alt="صورة الحساب" class="w-5 h-5 rounded-full border border-sky-300 object-cover">
+                        <span id="google-user-name" class="text-[11px] font-extrabold text-white max-w-[90px] truncate">حسابي</span>
+                        <span id="cloud-sync-indicator" class="w-2 h-2 rounded-full bg-emerald-400" title="متزامن مع السحابة"></span>
+                        <button onclick="signOutGoogleAccount()" class="text-[10px] font-bold text-red-300 hover:text-red-200 underline cursor-pointer mr-0.5">خروج</button>
+                    </div>
+                </div>
+
+                <button onclick="requestBgNotificationPermission()" id="notif-perm-btn" class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-sky-600/45 hover:bg-sky-500/70 border border-sky-400/40 text-white font-bold text-xs transition-all cursor-pointer active:scale-95">
+                    <span>🔔 الإشعارات</span>
+                </button>
+
+                <button id="wake-lock-btn" onclick="toggleWakeLock()" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold text-xs transition-all cursor-pointer active:scale-95">
+                    <span id="wake-lock-dot" class="w-2 h-2 rounded-full bg-gray-400"></span>
+                    <span id="wake-lock-text">إبقاء الشاشة</span>
+                </button>
+
+                <button onclick="triggerUltraLoudAlarm('اختبار الصوت العالي 🔊', 'أقصى مستوى صوت مفعّل الآن!')" class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-red-600/80 hover:bg-red-500 border border-white/30 text-white font-bold text-xs shadow transition-all cursor-pointer active:scale-95">
+                    <span>🔊 اختبار</span>
+                </button>
+
+                <button id="header-stop-btn" onclick="stopAllAudioAlerts()" class="hidden flex items-center gap-1 px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-black text-xs shadow-lg animate-pulse-fast cursor-pointer">
+                    <span>🛑 إيقاف</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- ==========================================================================
+             1. الشاشة الرئيسية: الساعة الكبيرة + شريط الصلاة القادمة + 3 مربعات مصغرة
+             ========================================================================== -->
+        <main id="home-menu-view" class="animate-fade-in space-y-6">
+
+            <!-- قسم الساعة الكبيرة وشريط الصلاة القادمة الأنيق -->
+            <section class="text-center py-2">
+                <!-- الساعة الرقمية الكبيرة جداً والواضحة -->
+                <div class="inline-flex items-baseline justify-center gap-3">
+                    <div id="home-big-clock" class="text-6xl sm:text-7xl md:text-8xl font-extrabold font-mono tabular-nums tracking-tight text-white text-glow leading-none" dir="ltr">
+                        00:00:00
+                    </div>
+                    <span id="home-ampm" class="text-sm sm:text-base font-black text-amber-300 bg-slate-950/65 border border-amber-400/40 px-2.5 py-1 rounded-xl text-glow">
+                        --
+                    </span>
+                </div>
+
+                <!-- التاريخ الميلادي والهجري -->
+                <div id="home-date-display" class="text-xs sm:text-sm font-bold text-gray-100 mt-2 text-glow">
+                    جاري تحميل التاريخ...
+                </div>
+
+                <!-- شريط الصلاة القادمة الذكي (بدون جداول أو مربعات زائدة) -->
+                <div class="mt-4 inline-flex flex-wrap items-center justify-center gap-2.5 ultra-glass rounded-full px-4 py-2 border border-emerald-400/40">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                    <span class="text-xs sm:text-sm font-bold text-white">
+                        الصلاة القادمة: <strong id="home-next-prayer-name" class="text-emerald-300">العشاء</strong> • يؤذن الساعة <strong id="home-next-prayer-time" class="text-emerald-300">--:--</strong>
+                    </span>
+
+                    <!-- شارة تنبيه بارزة تظهر تلقائياً عند بقاء 15 دقيقة أو 5 دقائق -->
+                    <span id="prayer-soon-alert-badge" class="hidden items-center gap-1 text-xs font-black bg-amber-500 text-slate-950 px-2.5 py-0.5 rounded-full animate-pulse">
+                        ⏳ باقي <span id="prayer-soon-remaining" class="font-mono" dir="ltr">--:--</span> للأذان!
+                    </span>
+
+                    <!-- أزرار التحكم بالأذان التلقائي وتجربته -->
+                    <div class="flex items-center gap-1.5 border-r border-white/20 pr-2.5">
+                        <button id="toggle-auto-adhan-btn" onclick="toggleAutoAdhanMaster()" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-600/45 hover:bg-emerald-500/70 border border-emerald-400/40 text-emerald-200 cursor-pointer transition-all" title="تفعيل أو كتم الأذان التلقائي">
+                            🔔 الأذان مفعّل
+                        </button>
+                        <button onclick="triggerAdhanSound('أذان الصلاة 🕌', 'الله أكبر، الله أكبر... حان الآن موعد الأذان')" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/15 hover:bg-white/25 text-white cursor-pointer transition-all" title="تجربة صوت الأذان">
+                            🔊 تجربة الأذان
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم "تايمر" وتحته 3 مربعات مصغرة مرتبة بجانب بعضها -->
+            <section class="space-y-3">
+                <div class="flex items-center justify-between px-1">
+                    <div class="flex items-center gap-2.5">
+                        <div class="flex h-6 w-2 rounded-full overflow-hidden">
+                            <div class="w-1/3 bg-[#0066B1]"></div>
+                            <div class="w-1/3 bg-[#1E1E5A]"></div>
+                            <div class="w-1/3 bg-[#E21A22]"></div>
+                        </div>
+                        <h2 class="text-2xl font-black text-white text-glow">تايمر</h2>
+                    </div>
+                    <span class="text-xs font-bold text-gray-100 bg-slate-950/55 border border-white/20 px-3 py-1 rounded-full">
+                        اضغط على أي مربع لفتحه بالكامل
+                    </span>
+                </div>
+
+                <!-- 3 مربعات مصغرة مرتبة: 1. العد التنازلي  2. العد التصاعدي  3. المنبه -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+
+                    <!-- 1. العد التنازلي -->
+                    <div onclick="openToolView('countdown')" class="ultra-glass-card rounded-2xl p-4 sm:p-5 cursor-pointer flex flex-col justify-between min-h-[165px] group">
+                        <div class="flex items-center justify-between">
+                            <div class="p-2.5 rounded-xl bg-red-600/30 border border-red-400/40 text-red-300 group-hover:scale-105 transition-transform">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <span id="mini-cd-badge" class="hidden items-center gap-1 text-[11px] font-bold text-red-300 bg-red-950/90 border border-red-500/50 px-2.5 py-0.5 rounded-full">
+                                <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping"></span>
+                                يعمل الآن
+                            </span>
+                        </div>
+
+                        <div class="my-2.5">
+                            <h3 class="text-lg sm:text-xl font-black text-white text-glow">العد التنازلي</h3>
+                            <p id="mini-cd-time" class="text-2xl font-mono font-extrabold text-red-300 tabular-nums mt-0.5 text-glow" dir="ltr">00:25:00</p>
+                        </div>
+
+                        <div class="flex items-center justify-between text-xs font-bold text-gray-200 pt-2.5 border-t border-white/15">
+                            <span>فتح + وضع الدراسة 📚</span>
+                            <span class="text-red-400 group-hover:-translate-x-1 transition-transform">←</span>
+                        </div>
+                    </div>
+
+                    <!-- 2. العد التصاعدي -->
+                    <div onclick="openToolView('stopwatch')" class="ultra-glass-card rounded-2xl p-4 sm:p-5 cursor-pointer flex flex-col justify-between min-h-[165px] group">
+                        <div class="flex items-center justify-between">
+                            <div class="p-2.5 rounded-xl bg-sky-600/30 border border-sky-400/40 text-sky-300 group-hover:scale-105 transition-transform">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                </svg>
+                            </div>
+                            <span id="mini-sw-badge" class="hidden items-center gap-1 text-[11px] font-bold text-sky-300 bg-sky-950/90 border border-sky-500/50 px-2.5 py-0.5 rounded-full">
+                                <span class="w-1.5 h-1.5 rounded-full bg-sky-400 animate-ping"></span>
+                                يعمل الآن
+                            </span>
+                        </div>
+
+                        <div class="my-2.5">
+                            <h3 class="text-lg sm:text-xl font-black text-white text-glow">العد التصاعدي</h3>
+                            <p id="mini-sw-time" class="text-2xl font-mono font-extrabold text-sky-300 tabular-nums mt-0.5 text-glow" dir="ltr">00:00:00.00</p>
+                        </div>
+
+                        <div class="flex items-center justify-between text-xs font-bold text-gray-200 pt-2.5 border-t border-white/15">
+                            <span>فتح + وضع الدراسة 📚</span>
+                            <span class="text-sky-400 group-hover:-translate-x-1 transition-transform">←</span>
+                        </div>
+                    </div>
+
+                    <!-- 3. المنبه -->
+                    <div onclick="openToolView('alarm')" class="ultra-glass-card rounded-2xl p-4 sm:p-5 cursor-pointer flex flex-col justify-between min-h-[165px] group">
+                        <div class="flex items-center justify-between">
+                            <div class="p-2.5 rounded-xl bg-amber-500/30 border border-amber-400/40 text-amber-300 group-hover:scale-105 transition-transform">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+                                </svg>
+                            </div>
+                            <span id="mini-alarm-badge" class="text-[11px] font-bold text-amber-300 bg-amber-950/80 border border-amber-500/40 px-2.5 py-0.5 rounded-full">
+                                1 مفعّل
+                            </span>
+                        </div>
+
+                        <div class="my-2.5">
+                            <h3 class="text-lg sm:text-xl font-black text-white text-glow">المنبه</h3>
+                            <p id="mini-alarm-next" class="text-lg font-bold text-amber-300 text-glow mt-0.5">القادم: 14:30</p>
+                        </div>
+
+                        <div class="flex items-center justify-between text-xs font-bold text-gray-200 pt-2.5 border-t border-white/15">
+                            <span>ضبط المنبهات (صوت عالي)</span>
+                            <span class="text-amber-400 group-hover:-translate-x-1 transition-transform">←</span>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+
+        <!-- ==========================================================================
+             2. شاشة العد التنازلي الكبيرة + وضع الدراسة البسيط والأنيق (Study Mode)
+             ========================================================================== -->
+        <section id="view-countdown" class="hidden animate-fade-in">
+            <div id="cd-card-wrapper" class="ultra-glass rounded-3xl p-5 sm:p-7 max-w-2xl mx-auto transition-all">
+                <!-- شريط العنوان وزر الرجوع وزر وضع الدراسة -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-white/20">
+                    <button onclick="backToHome()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold text-xs sm:text-sm transition-all cursor-pointer active:scale-95">
+                        <span>→</span>
+                        <span>رجوع للقائمة</span>
+                    </button>
+
+                    <h2 id="cd-view-title" class="text-xl sm:text-2xl font-black text-white text-glow">العد التنازلي</h2>
+
+                    <!-- زر تفعيل/إنهاء وضع الدراسة -->
+                    <button id="cd-study-toggle-btn" onclick="toggleCountdownStudyMode()" class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 border border-sky-300/40 text-white font-black text-xs sm:text-sm shadow-lg shadow-sky-600/30 transition-all cursor-pointer active:scale-95">
+                        <span>وضع الدراسة 📚</span>
+                    </button>
+                </div>
+
+                <!-- حقول إدخال الوقت -->
+                <div id="cd-input-container" class="bg-slate-950/50 border border-white/15 rounded-2xl p-5 mb-5">
+                    <div class="grid grid-cols-3 gap-3 text-center" dir="ltr">
+                        <div>
+                            <label class="block text-xs text-gray-200 font-bold mb-1.5 font-cairo">ساعات</label>
+                            <input type="number" id="cd-hours" min="0" max="99" value="00" oninput="syncMiniCountdownPreview()" class="w-full text-center text-3xl sm:text-4xl font-extrabold font-mono py-2.5 rounded-xl glass-input">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-200 font-bold mb-1.5 font-cairo">دقائق</label>
+                            <input type="number" id="cd-minutes" min="0" max="59" value="25" oninput="syncMiniCountdownPreview()" class="w-full text-center text-3xl sm:text-4xl font-extrabold font-mono py-2.5 rounded-xl glass-input">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-200 font-bold mb-1.5 font-cairo">ثواني</label>
+                            <input type="number" id="cd-seconds" min="0" max="59" value="00" oninput="syncMiniCountdownPreview()" class="w-full text-center text-3xl sm:text-4xl font-extrabold font-mono py-2.5 rounded-xl glass-input">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- شاشة العد التنازلي النشط -->
+                <div id="cd-display-container" class="hidden bg-slate-950/60 border-2 border-red-500/50 rounded-3xl p-7 mb-5 text-center shadow-[0_0_30px_rgba(239,68,68,0.2)]">
+                    <div id="cd-display" class="text-5xl sm:text-7xl font-extrabold tracking-tight text-white font-mono tabular-nums text-glow" dir="ltr">
+                        00:25:00
+                    </div>
+                    <div class="w-full bg-gray-800/80 h-3 rounded-full mt-5 overflow-hidden border border-white/10">
+                        <div id="cd-progress" class="bg-gradient-to-r from-red-600 to-amber-500 h-full w-full transition-all duration-300"></div>
+                    </div>
+                </div>
+
+                <!-- أزرار الضبط السريع العادية -->
+                <div id="cd-normal-presets" class="flex flex-wrap items-center justify-center gap-2 mb-5">
+                    <span class="text-xs font-bold text-gray-200 ml-1">ضبط سريع:</span>
+                    <button onclick="setQuickCountdown(5)" class="px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-red-600/60 border border-white/20 text-xs font-bold cursor-pointer">5 د</button>
+                    <button onclick="setQuickCountdown(15)" class="px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-red-600/60 border border-white/20 text-xs font-bold cursor-pointer">15 د</button>
+                    <button onclick="setQuickCountdown(25)" class="px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-red-600/60 border border-white/20 text-xs font-bold cursor-pointer">25 د</button>
+                    <button onclick="setQuickCountdown(45)" class="px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-red-600/60 border border-white/20 text-xs font-bold cursor-pointer">45 د</button>
+                    <button onclick="setQuickCountdown(60)" class="px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-red-600/60 border border-white/20 text-xs font-bold cursor-pointer">60 د</button>
+                </div>
+
+                <!-- أزرار جلسات الدراسة السريعة (20، 25، 30، 45 دقيقة) في وضع الدراسة -->
+                <div id="cd-study-presets" class="hidden flex flex-wrap items-center justify-center gap-2 mb-5">
+                    <button onclick="setQuickCountdown(20, true)" class="px-3.5 py-2 rounded-xl bg-sky-600/45 hover:bg-sky-500/70 border border-sky-400/40 text-xs font-black text-white cursor-pointer">📖 20 د</button>
+                    <button onclick="setQuickCountdown(25, true)" class="px-3.5 py-2 rounded-xl bg-sky-600/45 hover:bg-sky-500/70 border border-sky-400/40 text-xs font-black text-white cursor-pointer">🍅 25 د</button>
+                    <button onclick="setQuickCountdown(30, true)" class="px-3.5 py-2 rounded-xl bg-sky-600/45 hover:bg-sky-500/70 border border-sky-400/40 text-xs font-black text-white cursor-pointer">📚 30 د</button>
+                    <button onclick="setQuickCountdown(45, true)" class="px-3.5 py-2 rounded-xl bg-sky-600/45 hover:bg-sky-500/70 border border-sky-400/40 text-xs font-black text-white cursor-pointer">🔥 45 د</button>
+                    <button onclick="setQuickCountdown(10, false)" class="px-3.5 py-2 rounded-xl bg-emerald-600/40 hover:bg-emerald-500/60 border border-emerald-400/40 text-xs font-bold text-emerald-200 cursor-pointer">☕ 10 د راحة</button>
+                </div>
+
+                <!-- أزرار التحكم -->
+                <div class="grid grid-cols-2 gap-3.5">
+                    <button id="cd-start-btn" onclick="toggleCountdown()" class="py-3.5 px-5 rounded-2xl bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-orange-500 text-white font-black text-base sm:text-lg shadow-lg shadow-red-600/35 transition-all active:scale-95 cursor-pointer">
+                        بدء التنازلي
+                    </button>
+                    <button onclick="resetCountdown()" class="py-3.5 px-5 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-bold text-base sm:text-lg border border-white/20 transition-all active:scale-95 cursor-pointer">
+                        إعادة ضبط
+                    </button>
+                </div>
+
+                <!-- شريط إحصائيات الدراسة البسيط والأنيق أسفل المؤقت (يظهر في وضع الدراسة فقط) -->
+                <div id="cd-study-stats-panel" class="hidden mt-5 pt-4 border-t border-sky-400/30 space-y-2.5">
+                    <div class="flex items-center justify-between text-xs font-bold">
+                        <span class="text-sky-300">📊 سجل دراستك</span>
+                        <span id="cd-sync-status-text" class="text-emerald-300">💾 محفوظ تلقائياً</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+                        <div class="bg-slate-950/60 border border-white/15 rounded-2xl p-2.5">
+                            <div class="text-[11px] font-bold text-gray-300">اليوم</div>
+                            <div id="cd-stat-today" class="text-base font-black text-emerald-300 mt-0.5">0 د</div>
+                        </div>
+                        <div class="bg-slate-950/60 border border-sky-400/30 rounded-2xl p-2.5">
+                            <div class="text-[11px] font-bold text-sky-200">آخر 3 أيام</div>
+                            <div id="cd-stat-3days" class="text-base font-black text-sky-300 mt-0.5">0 د</div>
+                        </div>
+                        <div class="bg-slate-950/60 border border-amber-400/35 rounded-2xl p-2.5">
+                            <div class="text-[11px] font-bold text-amber-200">هذا الأسبوع</div>
+                            <div id="cd-stat-thisweek" class="text-base font-black text-amber-300 mt-0.5">0 د</div>
+                        </div>
+                        <div class="bg-slate-950/60 border border-purple-400/35 rounded-2xl p-2.5">
+                            <div class="text-[11px] font-bold text-purple-200">أسبوعين (14 يوم)</div>
+                            <div id="cd-stat-14days" class="text-base font-black text-purple-300 mt-0.5">0 د</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             3. شاشة العد التصاعدي الكبيرة + وضع الدراسة البسيط والأنيق (Study Mode)
+             ========================================================================== -->
+        <section id="view-stopwatch" class="hidden animate-fade-in">
+            <div id="sw-card-wrapper" class="ultra-glass rounded-3xl p-5 sm:p-7 max-w-2xl mx-auto transition-all">
+                <!-- شريط العنوان وزر الرجوع وزر وضع الدراسة -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-white/20">
+                    <button onclick="backToHome()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold text-xs sm:text-sm transition-all cursor-pointer active:scale-95">
+                        <span>→</span>
+                        <span>رجوع للقائمة</span>
+                    </button>
+
+                    <h2 id="sw-view-title" class="text-xl sm:text-2xl font-black text-white text-glow">العد التصاعدي</h2>
+
+                    <!-- زر تفعيل/إنهاء وضع الدراسة -->
+                    <button id="sw-study-toggle-btn" onclick="toggleStopwatchStudyMode()" class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 border border-sky-300/40 text-white font-black text-xs sm:text-sm shadow-lg shadow-sky-600/30 transition-all cursor-pointer active:scale-95">
+                        <span>وضع الدراسة 📚</span>
+                    </button>
+                </div>
+
+                <!-- شاشة عرض الوقت التصاعدي الكبيرة -->
+                <div class="bg-slate-950/55 border border-white/20 rounded-3xl p-7 sm:p-9 mb-5 text-center shadow-inner">
+                    <div id="sw-display" class="text-5xl sm:text-6xl font-extrabold tracking-tight text-white font-mono tabular-nums text-glow" dir="ltr">
+                        00:00:00<span class="text-2xl sm:text-3xl text-sky-400">.00</span>
+                    </div>
+                </div>
+
+                <!-- أزرار التحكم بالعد التصاعدي -->
+                <div class="grid grid-cols-3 gap-3 mb-5">
+                    <button id="sw-start-btn" onclick="toggleStopwatch()" class="py-3.5 px-4 rounded-2xl bg-sky-600 hover:bg-sky-500 text-white font-black text-base sm:text-lg shadow-lg shadow-sky-600/35 transition-all active:scale-95 cursor-pointer">
+                        بدء
+                    </button>
+                    <button id="sw-lap-btn" onclick="recordLap()" disabled class="py-3.5 px-4 rounded-2xl bg-white/15 hover:bg-white/25 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold text-sm sm:text-base border border-white/20 transition-all active:scale-95 cursor-pointer">
+                        جولة (Lap)
+                    </button>
+                    <button onclick="resetStopwatch()" class="py-3.5 px-4 rounded-2xl bg-red-600/35 hover:bg-red-600/55 text-red-200 font-bold text-base sm:text-lg border border-red-500/40 transition-all active:scale-95 cursor-pointer">
+                        تصفير
+                    </button>
+                </div>
+
+                <!-- شريط إحصائيات الدراسة البسيط والأنيق أسفل المؤقت (يظهر في وضع الدراسة فقط) -->
+                <div id="sw-study-stats-panel" class="hidden mb-5 pt-4 border-t border-sky-400/30 space-y-2.5">
+                    <div class="flex items-center justify-between text-xs font-bold">
+                        <span class="text-sky-300">📊 سجل دراستك</span>
+                        <span id="sw-sync-status-text" class="text-emerald-300">💾 محفوظ تلقائياً</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+                        <div class="bg-slate-950/60 border border-white/15 rounded-2xl p-2.5">
+                            <div class="text-[11px] font-bold text-gray-300">اليوم</div>
+                            <div id="sw-stat-today" class="text-base font-black text-emerald-300 mt-0.5">0 د</div>
+                        </div>
+                        <div class="bg-slate-950/60 border border-sky-400/30 rounded-2xl p-2.5">
+                            <div class="text-[11px] font-bold text-sky-200">آخر 3 أيام</div>
+                            <div id="sw-stat-3days" class="text-base font-black text-sky-300 mt-0.5">0 د</div>
+                        </div>
+                        <div class="bg-slate-950/60 border border-amber-400/35 rounded-2xl p-2.5">
+                            <div class="text-[11px] font-bold text-amber-200">هذا الأسبوع</div>
+                            <div id="sw-stat-thisweek" class="text-base font-black text-amber-300 mt-0.5">0 د</div>
+                        </div>
+                        <div class="bg-slate-950/60 border border-purple-400/35 rounded-2xl p-2.5">
+                            <div class="text-[11px] font-bold text-purple-200">أسبوعين (14 يوم)</div>
+                            <div id="sw-stat-14days" class="text-base font-black text-purple-300 mt-0.5">0 د</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- قائمة الجولات المسجلة -->
+                <div>
+                    <div class="flex justify-between items-center text-xs font-bold text-gray-200 mb-2 px-1">
+                        <span id="sw-laps-title">سجل الجولات</span>
+                        <span id="lap-count" class="text-sky-300">0 جولات</span>
+                    </div>
+                    <div id="sw-laps-list" class="max-h-36 overflow-y-auto space-y-2 pr-1">
+                        <div class="text-center text-xs text-gray-300 py-4 bg-slate-950/35 rounded-2xl border border-white/10">
+                            اضغط على "جولة" أثناء التشغيل لتسجيل التوقيت
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             4. شاشة المنبه الكبيرة المستقلة (Alarm Full View)
+             ========================================================================== -->
+        <section id="view-alarm" class="hidden animate-fade-in">
+            <div class="ultra-glass rounded-3xl p-5 sm:p-7 max-w-3xl mx-auto">
+                <div class="flex items-center justify-between pb-4 mb-5 border-b border-white/20">
+                    <button onclick="backToHome()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold text-xs sm:text-sm transition-all cursor-pointer active:scale-95">
+                        <span>→</span>
+                        <span>رجوع للقائمة</span>
+                    </button>
+                    <div class="flex items-center gap-2">
+                        <h2 class="text-xl sm:text-2xl font-black text-white text-glow">المنبه الذكي</h2>
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+                    <!-- إضافة منبه جديد -->
+                    <div class="md:col-span-5 bg-slate-950/50 border border-white/15 rounded-2xl p-4 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-base font-black text-amber-300 mb-3">إضافة منبه جديد</h3>
+                            <div class="mb-3">
+                                <label class="block text-xs text-gray-200 font-bold mb-1">الوقت</label>
+                                <input type="time" id="alarm-time-input" class="w-full text-2xl font-mono font-bold py-2.5 px-3 rounded-xl glass-input text-center" dir="ltr">
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-xs text-gray-200 font-bold mb-1">اسم المنبه</label>
+                                <input type="text" id="alarm-label-input" placeholder="مثال: موعد الدراسة أو الدوام" class="w-full py-2.5 px-3 rounded-xl glass-input text-sm">
+                            </div>
+                        </div>
+                        <button onclick="addAlarm()" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-black text-base shadow-lg transition-all active:scale-95 cursor-pointer">
+                            + حفظ وتفعيل المنبه
+                        </button>
+                    </div>
+
+                    <!-- قائمة المنبهات -->
+                    <div class="md:col-span-7">
+                        <div class="flex items-center justify-between mb-2.5">
+                            <h3 class="text-base font-black text-white">قائمة المنبهات</h3>
+                            <span id="alarms-count" class="text-xs font-bold text-amber-300">0 منبهات</span>
+                        </div>
+                        <div id="alarms-list" class="space-y-2.5 max-h-[280px] overflow-y-auto pr-1"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- رسالة إشعار منبثقة (Toast) -->
+    <div id="toast-msg" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-950/95 border border-white/30 text-white px-5 py-2.5 rounded-2xl shadow-2xl font-bold text-xs sm:text-sm"></div>
+
+    <!-- استيراد Firebase Auth & Firestore للمزامنة السحابية عبر حساب Google -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithCustomToken, signInAnonymously, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'bmw-study-timer-app';
+        let firebaseApp = null;
+        let auth = null;
+        let db = null;
+        let currentCloudUser = null;
+        let unsubscribeStudyDoc = null;
+        let cloudSyncTimer = null;
+
+        try {
+            if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                const firebaseConfig = JSON.parse(__firebase_config);
+                firebaseApp = initializeApp(firebaseConfig);
+                auth = getAuth(firebaseApp);
+                db = getFirestore(firebaseApp);
+                initFirebaseAuthFlow();
+            }
+        } catch (err) {
+            console.warn('Firebase config not active, running in local mode:', err);
+        }
+
+        async function initFirebaseAuthFlow() {
+            if (!auth) return;
+            try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else if (!auth.currentUser) {
+                    await signInAnonymously(auth);
+                }
+            } catch (e) {
+                console.warn('Initial auth fallback:', e);
+            }
+
+            onAuthStateChanged(auth, (user) => {
+                currentCloudUser = user;
+                updateGoogleAuthUI(user);
+                if (user && db) {
+                    subscribeToUserStudyCloud(user.uid);
+                } else if (unsubscribeStudyDoc) {
+                    unsubscribeStudyDoc();
+                    unsubscribeStudyDoc = null;
+                }
+            });
+        }
+
+        function updateGoogleAuthUI(user) {
+            const loginBtn = document.getElementById('google-login-btn');
+            const userBadge = document.getElementById('google-user-badge');
+            const nameEl = document.getElementById('google-user-name');
+            const avatarEl = document.getElementById('google-user-avatar');
+
+            if (user && !user.isAnonymous) {
+                loginBtn.classList.add('hidden');
+                userBadge.classList.remove('hidden');
+                userBadge.classList.add('flex');
+                nameEl.innerText = user.displayName || user.email || 'حساب Google';
+                if (user.photoURL) avatarEl.src = user.photoURL;
+                setSyncLabels('☁️ متزامن مع Google');
+            } else {
+                loginBtn.classList.remove('hidden');
+                userBadge.classList.add('hidden');
+                userBadge.classList.remove('flex');
+                setSyncLabels(user ? '☁️ حفظ تلقائي' : '💾 حفظ محلي');
+            }
+        }
+
+        function setSyncLabels(text) {
+            const cdSync = document.getElementById('cd-sync-status-text');
+            const swSync = document.getElementById('sw-sync-status-text');
+            if (cdSync) cdSync.innerText = text;
+            if (swSync) swSync.innerText = text;
+        }
+
+        window.signInWithGoogleAccount = async function() {
+            if (!auth) {
+                window.showToast('خدمة المزامنة السحابية غير مهيأة حالياً');
+                return;
+            }
+            try {
+                const provider = new GoogleAuthProvider();
+                provider.setCustomParameters({ prompt: 'select_account' });
+                const result = await signInWithPopup(auth, provider);
+                if (result.user) {
+                    window.showToast(`أهلاً ${result.user.displayName || 'بك'}! تم ربط بيانات الدراسة بحسابك ☁️`);
+                    await pushStudyHistoryToCloud(true);
+                }
+            } catch (error) {
+                console.error('Google Sign-In error:', error);
+                window.showToast('تعذر إكمال تسجيل الدخول بحساب Google، تأكد من السماح بالنوافذ المنبثقة');
+            }
+        };
+
+        window.signOutGoogleAccount = async function() {
+            if (!auth) return;
+            try {
+                await signOut(auth);
+                await signInAnonymously(auth);
+                window.showToast('تم تسجيل الخروج من حساب Google');
+            } catch (e) {
+                window.showToast('حدث خطأ أثناء تسجيل الخروج');
+            }
+        };
+
+        function subscribeToUserStudyCloud(uid) {
+            if (!db || !uid) return;
+            if (unsubscribeStudyDoc) unsubscribeStudyDoc();
+
+            const studyDocRef = doc(db, 'artifacts', appId, 'users', uid, 'study_tracker', 'history_v1');
+            unsubscribeStudyDoc = onSnapshot(studyDocRef, (snapshot) => {
+                if (snapshot.exists()) {
+                    const cloudData = snapshot.data();
+                    if (cloudData && cloudData.dailySeconds && typeof window.mergeCloudStudyHistory === 'function') {
+                        window.mergeCloudStudyHistory(cloudData.dailySeconds, cloudData.completedPomodoros || 0);
+                    }
+                } else {
+                    pushStudyHistoryToCloud(true);
+                }
+            }, (error) => {
+                console.warn('Firestore study listener error:', error);
+            });
+        }
+
+        window.scheduleCloudStudySync = function(immediate = false) {
+            if (!db || !currentCloudUser) return;
+            clearTimeout(cloudSyncTimer);
+            if (immediate) {
+                pushStudyHistoryToCloud(true);
+            } else {
+                cloudSyncTimer = setTimeout(() => pushStudyHistoryToCloud(false), 4000);
+            }
+        };
+
+        async function pushStudyHistoryToCloud(mergeExisting = false) {
+            if (!db || !currentCloudUser || typeof window.getLocalStudyHistoryPayload !== 'function') return;
+            try {
+                const payload = window.getLocalStudyHistoryPayload();
+                const studyDocRef = doc(db, 'artifacts', appId, 'users', currentCloudUser.uid, 'study_tracker', 'history_v1');
+
+                if (mergeExisting) {
+                    const snap = await getDoc(studyDocRef);
+                    if (snap.exists()) {
+                        const existing = snap.data().dailySeconds || {};
+                        for (const [dateKey, secVal] of Object.entries(existing)) {
+                            payload.dailySeconds[dateKey] = Math.max(payload.dailySeconds[dateKey] || 0, Number(secVal) || 0);
+                        }
+                        payload.completedPomodoros = Math.max(payload.completedPomodoros, Number(snap.data().completedPomodoros) || 0);
+                    }
+                }
+
+                await setDoc(studyDocRef, {
+                    dailySeconds: payload.dailySeconds,
+                    completedPomodoros: payload.completedPomodoros,
+                    updatedAt: Date.now()
+                }, { merge: true });
+
+                const indicator = document.getElementById('cloud-sync-indicator');
+                if (indicator) {
+                    indicator.classList.add('animate-ping');
+                    setTimeout(() => indicator.classList.remove('animate-ping'), 700);
+                }
+            } catch (e) {
+                console.warn('Cloud push failed:', e);
+            }
+        }
+    </script>
+
+    <script>
+        /* ==========================================================================
+           0. التنقل بين الشاشات + Wake Lock + إشعارات الخلفية
+           ========================================================================== */
+        const ALL_VIEWS = ['home-menu-view', 'view-countdown', 'view-stopwatch', 'view-alarm'];
+
+        function openToolView(viewName) {
+            initAudioContext();
+            ALL_VIEWS.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('hidden');
+            });
+            const target = document.getElementById(`view-${viewName}`);
+            if (target) target.classList.remove('hidden');
+        }
+
+        function backToHome() {
+            ALL_VIEWS.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('hidden');
+            });
+            document.getElementById('home-menu-view').classList.remove('hidden');
+        }
+
+        let wakeLockSentinel = null;
+        async function toggleWakeLock() {
+            if (!('wakeLock' in navigator)) {
+                showToast('متصفحك لا يدعم إبقاء الشاشة نشطة');
+                return;
+            }
+            try {
+                if (wakeLockSentinel === null) {
+                    wakeLockSentinel = await navigator.wakeLock.request('screen');
+                    document.getElementById('wake-lock-dot').classList.replace('bg-gray-400', 'bg-emerald-400');
+                    document.getElementById('wake-lock-text').innerText = 'الشاشة نشطة ✓';
+                    showToast('تم تفعيل وضع إبقاء الشاشة نشطة');
+                    wakeLockSentinel.addEventListener('release', () => {
+                        wakeLockSentinel = null;
+                        document.getElementById('wake-lock-dot').classList.replace('bg-emerald-400', 'bg-gray-400');
+                        document.getElementById('wake-lock-text').innerText = 'إبقاء الشاشة';
+                    });
+                } else {
+                    await wakeLockSentinel.release();
+                    wakeLockSentinel = null;
+                }
+            } catch (err) {
+                showToast('تعذر تفعيل إبقاء الشاشة');
+            }
+        }
+
+        function requestBgNotificationPermission() {
+            if (!('Notification' in window)) {
+                showToast('المتصفح لا يدعم الإشعارات');
+                return;
+            }
+            Notification.requestPermission().then(permission => {
+                if (permission === 'granted') {
+                    document.getElementById('notif-perm-btn').innerHTML = '<span>🔔 مفعّلة ✓</span>';
+                    showToast('تم تفعيل إشعارات الخلفية بنجاح!');
+                } else {
+                    showToast('يرجى السماح بالإشعارات من إعدادات المتصفح');
+                }
+            });
+        }
+
+        function sendSystemNotification(title, body) {
+            if ('Notification' in window && Notification.permission === 'granted') {
+                try {
+                    new Notification(title, {
+                        body: body,
+                        icon: 'https://images.unsplash.com/photo-1617531653332-bd46c24f2068?auto=format&fit=crop&w=128&q=80',
+                        requireInteraction: true
+                    });
+                } catch (e) {}
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-msg');
+            toast.innerText = message;
+            toast.classList.remove('hidden');
+            clearTimeout(toast._timer);
+            toast._timer = setTimeout(() => toast.classList.add('hidden'), 2800);
+        }
+
+        /* ==========================================================================
+           1. محرك الصوت فائق القوة (WEB AUDIO API) للإنذار والأذان
+           ========================================================================== */
+        let audioCtx = null;
+        let isAlarmRinging = false;
+        let isAdhanPlaying = false;
+        let sirenInterval = null;
+        let adhanTimers = [];
+        let activeOscillators = [];
+
+        function initAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        document.addEventListener('click', () => initAudioContext(), { once: true });
+
+        function showAlertBanner(title, subtitle, isAdhan = false) {
+            const banner = document.getElementById('alarm-banner');
+            const box = document.getElementById('alarm-banner-box');
+            const iconBg = document.getElementById('alarm-banner-icon-bg');
+
+            document.getElementById('alarm-banner-title').innerText = title;
+            document.getElementById('alarm-banner-subtitle').innerText = subtitle;
+
+            if (isAdhan) {
+                box.className = "max-w-md w-full bg-slate-950/95 border-2 border-emerald-400 rounded-3xl p-7 shadow-[0_0_90px_rgba(16,185,129,0.85)]";
+                iconBg.className = "w-20 h-20 mx-auto mb-5 rounded-full bg-emerald-600 flex items-center justify-center shadow-[0_0_40px_rgba(16,185,129,1)] animate-pulse";
+            } else {
+                box.className = "max-w-md w-full bg-slate-950/95 border-2 border-red-500 rounded-3xl p-7 shadow-[0_0_90px_rgba(239,68,68,0.9)] animate-shake";
+                iconBg.className = "w-20 h-20 mx-auto mb-5 rounded-full bg-red-600 flex items-center justify-center shadow-[0_0_40px_rgba(239,68,68,1)] animate-ping";
+            }
+
+            banner.classList.remove('hidden');
+            document.getElementById('header-stop-btn').classList.remove('hidden');
+        }
+
+        function triggerUltraLoudAlarm(title = "انتهى الوقت!", subtitle = "تنبيه صوتي فائق القوة") {
+            stopAllAudioAlerts();
+            initAudioContext();
+            sendSystemNotification(title, subtitle);
+            showAlertBanner(title, subtitle, false);
+
+            isAlarmRinging = true;
+
+            const compressor = audioCtx.createDynamicsCompressor();
+            compressor.threshold.setValueAtTime(-10, audioCtx.currentTime);
+            compressor.knee.setValueAtTime(40, audioCtx.currentTime);
+            compressor.ratio.setValueAtTime(12, audioCtx.currentTime);
+            compressor.attack.setValueAtTime(0, audioCtx.currentTime);
+            compressor.release.setValueAtTime(0.25, audioCtx.currentTime);
+            compressor.connect(audioCtx.destination);
+
+            const masterGain = audioCtx.createGain();
+            masterGain.gain.setValueAtTime(1.0, audioCtx.currentTime);
+            masterGain.connect(compressor);
+
+            const osc1 = audioCtx.createOscillator();
+            const osc2 = audioCtx.createOscillator();
+            osc1.type = 'sawtooth';
+            osc2.type = 'square';
+            osc1.frequency.setValueAtTime(980, audioCtx.currentTime);
+            osc2.frequency.setValueAtTime(1480, audioCtx.currentTime);
+
+            osc1.connect(masterGain);
+            osc2.connect(masterGain);
+            osc1.start();
+            osc2.start();
+            activeOscillators = [osc1, osc2];
+
+            let highTone = true;
+            sirenInterval = setInterval(() => {
+                if (!isAlarmRinging || !audioCtx) return;
+                const now = audioCtx.currentTime;
+                if (highTone) {
+                    osc1.frequency.setTargetAtTime(1650, now, 0.03);
+                    osc2.frequency.setTargetAtTime(2200, now, 0.03);
+                } else {
+                    osc1.frequency.setTargetAtTime(880, now, 0.03);
+                    osc2.frequency.setTargetAtTime(1150, now, 0.03);
+                }
+                highTone = !highTone;
+            }, 220);
+        }
+
+        function triggerAdhanSound(title = "حان الآن موعد الأذان 🕌", subtitle = "الله أكبر، الله أكبر") {
+            stopAllAudioAlerts();
+            initAudioContext();
+            sendSystemNotification(title, subtitle);
+            showAlertBanner(title, subtitle, true);
+
+            isAdhanPlaying = true;
+
+            const hijazMelody = [
+                { freq: 440.00, dur: 0.65, gap: 0.08 },
+                { freq: 466.16, dur: 0.75, gap: 0.08 },
+                { freq: 554.37, dur: 1.15, gap: 0.08 },
+                { freq: 587.33, dur: 1.50, gap: 0.45 },
+                { freq: 587.33, dur: 0.65, gap: 0.08 },
+                { freq: 659.25, dur: 0.85, gap: 0.08 },
+                { freq: 587.33, dur: 0.75, gap: 0.08 },
+                { freq: 554.37, dur: 1.45, gap: 0.55 },
+                { freq: 440.00, dur: 0.60, gap: 0.06 },
+                { freq: 554.37, dur: 0.70, gap: 0.06 },
+                { freq: 587.33, dur: 0.80, gap: 0.06 },
+                { freq: 466.16, dur: 0.70, gap: 0.06 },
+                { freq: 440.00, dur: 1.60, gap: 0.80 }
+            ];
+
+            function playAdhanCycle() {
+                if (!isAdhanPlaying || !audioCtx) return;
+
+                const compressor = audioCtx.createDynamicsCompressor();
+                compressor.threshold.setValueAtTime(-8, audioCtx.currentTime);
+                compressor.ratio.setValueAtTime(10, audioCtx.currentTime);
+                compressor.connect(audioCtx.destination);
+
+                let currentTime = audioCtx.currentTime + 0.05;
+                let totalCycleDuration = 0;
+
+                hijazMelody.forEach(note => {
+                    const oscMain = audioCtx.createOscillator();
+                    const oscHarmonic = audioCtx.createOscillator();
+                    const noteGain = audioCtx.createGain();
+
+                    oscMain.type = 'triangle';
+                    oscHarmonic.type = 'sine';
+                    oscMain.frequency.setValueAtTime(note.freq, currentTime);
+                    oscHarmonic.frequency.setValueAtTime(note.freq * 2, currentTime);
+
+                    noteGain.gain.setValueAtTime(0.001, currentTime);
+                    noteGain.gain.exponentialRampToValueAtTime(0.95, currentTime + 0.12);
+                    noteGain.gain.setValueAtTime(0.85, currentTime + note.dur - 0.15);
+                    noteGain.gain.exponentialRampToValueAtTime(0.001, currentTime + note.dur);
+
+                    oscMain.connect(noteGain);
+                    oscHarmonic.connect(noteGain);
+                    noteGain.connect(compressor);
+
+                    oscMain.start(currentTime);
+                    oscHarmonic.start(currentTime);
+                    oscMain.stop(currentTime + note.dur + 0.02);
+                    oscHarmonic.stop(currentTime + note.dur + 0.02);
+
+                    activeOscillators.push(oscMain, oscHarmonic);
+                    currentTime += note.dur + note.gap;
+                    totalCycleDuration += note.dur + note.gap;
+                });
+
+                const loopTimer = setTimeout(() => {
+                    if (isAdhanPlaying) playAdhanCycle();
+                }, totalCycleDuration * 1000);
+                adhanTimers.push(loopTimer);
+            }
+
+            playAdhanCycle();
+        }
+
+        function stopAllAudioAlerts() {
+            isAlarmRinging = false;
+            isAdhanPlaying = false;
+
+            if (sirenInterval) {
+                clearInterval(sirenInterval);
+                sirenInterval = null;
+            }
+            adhanTimers.forEach(t => clearTimeout(t));
+            adhanTimers = [];
+
+            activeOscillators.forEach(osc => {
+                try { osc.stop(); osc.disconnect(); } catch (e) {}
+            });
+            activeOscillators = [];
+
+            document.getElementById('alarm-banner').classList.add('hidden');
+            document.getElementById('header-stop-btn').classList.add('hidden');
+        }
+
+        /* ==========================================================================
+           2. نظام وضع الدراسة (Study Mode) وتتبع اليوم، 3 أيام، الأسبوع، وأسبوعين
+           ========================================================================== */
+        function getLocalDateKey(offsetDays = 0) {
+            const d = new Date();
+            d.setDate(d.getDate() - offsetDays);
+            const yyyy = d.getFullYear();
+            const mm = String(d.getMonth() + 1).padStart(2, '0');
+            const dd = String(d.getDate()).padStart(2, '0');
+            return `${yyyy}-${mm}-${dd}`;
+        }
+
+        const STUDY_HISTORY_KEY = 'bmw_study_history_v3';
+        let studyHistoryData = JSON.parse(localStorage.getItem(STUDY_HISTORY_KEY)) || {
+            dailySeconds: {},
+            completedPomodoros: 0
+        };
+
+        let isCountdownStudyMode = false;
+        let isStopwatchStudyMode = false;
+        let isCurrentSessionBreak = false;
+        let lastCloudMinuteSynced = 0;
+
+        function formatDurationShort(totalSeconds) {
+            const mins = Math.floor((totalSeconds || 0) / 60);
+            const hrs = Math.floor(mins / 60);
+            const remMins = mins % 60;
+            if (hrs > 0) return `${hrs} س ${remMins} د`;
+            return `${mins} د`;
+        }
+
+        function addStudySecondsToday(secondsToAdd) {
+            if (!secondsToAdd || secondsToAdd <= 0) return;
+            const todayKey = getLocalDateKey(0);
+            studyHistoryData.dailySeconds[todayKey] = (studyHistoryData.dailySeconds[todayKey] || 0) + secondsToAdd;
+            saveStudyStats(false);
+
+            const currentMins = Math.floor(studyHistoryData.dailySeconds[todayKey] / 60);
+            if (currentMins > lastCloudMinuteSynced) {
+                lastCloudMinuteSynced = currentMins;
+                if (typeof window.scheduleCloudStudySync === 'function') {
+                    window.scheduleCloudStudySync(true);
+                }
+            }
+        }
+
+        function saveStudyStats(immediateCloud = false) {
+            localStorage.setItem(STUDY_HISTORY_KEY, JSON.stringify(studyHistoryData));
+            updateStudyStatsUI();
+            if (typeof window.scheduleCloudStudySync === 'function') {
+                window.scheduleCloudStudySync(immediateCloud);
+            }
+        }
+
+        window.getLocalStudyHistoryPayload = function() {
+            return {
+                dailySeconds: { ...studyHistoryData.dailySeconds },
+                completedPomodoros: studyHistoryData.completedPomodoros || 0
+            };
+        };
+
+        window.mergeCloudStudyHistory = function(cloudDailyMap, cloudPomodoros) {
+            let changed = false;
+            for (const [dateKey, secVal] of Object.entries(cloudDailyMap || {})) {
+                const numericSec = Number(secVal) || 0;
+                if (numericSec > (studyHistoryData.dailySeconds[dateKey] || 0)) {
+                    studyHistoryData.dailySeconds[dateKey] = numericSec;
+                    changed = true;
+                }
+            }
+            if ((Number(cloudPomodoros) || 0) > (studyHistoryData.completedPomodoros || 0)) {
+                studyHistoryData.completedPomodoros = Number(cloudPomodoros);
+                changed = true;
+            }
+            if (changed) {
+                localStorage.setItem(STUDY_HISTORY_KEY, JSON.stringify(studyHistoryData));
+            }
+            updateStudyStatsUI();
+        };
+
+        function computeStudyAggregates() {
+            const daily = studyHistoryData.dailySeconds || {};
+            const todaySec = daily[getLocalDateKey(0)] || 0;
+
+            let last3DaysSec = 0;
+            for (let i = 0; i < 3; i++) {
+                last3DaysSec += (daily[getLocalDateKey(i)] || 0);
+            }
+
+            const now = new Date();
+            const dayOfWeek = now.getDay();
+            const daysSinceSaturday = (dayOfWeek + 1) % 7;
+
+            let thisWeekSec = 0;
+            for (let i = 0; i <= daysSinceSaturday; i++) {
+                thisWeekSec += (daily[getLocalDateKey(i)] || 0);
+            }
+
+            let last14DaysSec = 0;
+            for (let i = 0; i < 14; i++) {
+                last14DaysSec += (daily[getLocalDateKey(i)] || 0);
+            }
+
+            return { todaySec, last3DaysSec, thisWeekSec, last14DaysSec };
+        }
+
+        function updateStudyStatsUI() {
+            const agg = computeStudyAggregates();
+            const todayFormatted = formatDurationShort(agg.todaySec);
+            const threeDaysFormatted = formatDurationShort(agg.last3DaysSec);
+            const thisWeekFormatted = formatDurationShort(agg.thisWeekSec);
+            const fourteenDaysFormatted = formatDurationShort(agg.last14DaysSec);
+
+            document.getElementById('header-study-today').innerText = todayFormatted;
+            document.getElementById('header-study-week').innerText = thisWeekFormatted;
+
+            document.getElementById('cd-stat-today').innerText = todayFormatted;
+            document.getElementById('cd-stat-3days').innerText = threeDaysFormatted;
+            document.getElementById('cd-stat-thisweek').innerText = thisWeekFormatted;
+            document.getElementById('cd-stat-14days').innerText = fourteenDaysFormatted;
+
+            document.getElementById('sw-stat-today').innerText = todayFormatted;
+            document.getElementById('sw-stat-3days').innerText = threeDaysFormatted;
+            document.getElementById('sw-stat-thisweek').innerText = thisWeekFormatted;
+            document.getElementById('sw-stat-14days').innerText = fourteenDaysFormatted;
+        }
+
+        function toggleCountdownStudyMode() {
+            isCountdownStudyMode = !isCountdownStudyMode;
+            const wrapper = document.getElementById('cd-card-wrapper');
+            const btn = document.getElementById('cd-study-toggle-btn');
+            const statsPanel = document.getElementById('cd-study-stats-panel');
+            const normalPresets = document.getElementById('cd-normal-presets');
+            const studyPresets = document.getElementById('cd-study-presets');
+            const title = document.getElementById('cd-view-title');
+
+            if (isCountdownStudyMode) {
+                wrapper.classList.remove('ultra-glass');
+                wrapper.classList.add('study-focus-card');
+                btn.innerHTML = '<span>إنهاء وضع الدراسة ✕</span>';
+                btn.classList.replace('from-sky-600', 'from-rose-600');
+                btn.classList.replace('to-indigo-600', 'to-red-600');
+                statsPanel.classList.remove('hidden');
+                normalPresets.classList.add('hidden');
+                studyPresets.classList.remove('hidden');
+                title.innerText = 'العد التنازلي • وضع الدراسة 📚';
+                if (!cdRunning && cdRemainingSeconds === 0) {
+                    setQuickCountdown(25, true);
+                }
+                showToast('تم تفعيل وضع الدراسة 📚');
+            } else {
+                wrapper.classList.add('ultra-glass');
+                wrapper.classList.remove('study-focus-card');
+                btn.innerHTML = '<span>وضع الدراسة 📚</span>';
+                btn.classList.replace('from-rose-600', 'from-sky-600');
+                btn.classList.replace('to-red-600', 'to-indigo-600');
+                statsPanel.classList.add('hidden');
+                normalPresets.classList.remove('hidden');
+                studyPresets.classList.add('hidden');
+                title.innerText = 'العد التنازلي';
+                showToast('تم الخروج من وضع الدراسة');
+            }
+        }
+
+        function toggleStopwatchStudyMode() {
+            isStopwatchStudyMode = !isStopwatchStudyMode;
+            const wrapper = document.getElementById('sw-card-wrapper');
+            const btn = document.getElementById('sw-study-toggle-btn');
+            const statsPanel = document.getElementById('sw-study-stats-panel');
+            const title = document.getElementById('sw-view-title');
+            const lapsTitle = document.getElementById('sw-laps-title');
+
+            if (isStopwatchStudyMode) {
+                wrapper.classList.remove('ultra-glass');
+                wrapper.classList.add('study-focus-card');
+                btn.innerHTML = '<span>إنهاء وضع الدراسة ✕</span>';
+                btn.classList.replace('from-sky-600', 'from-rose-600');
+                btn.classList.replace('to-indigo-600', 'to-red-600');
+                statsPanel.classList.remove('hidden');
+                title.innerText = 'العد التصاعدي • وضع الدراسة 📚';
+                lapsTitle.innerText = 'سجل فترات التركيز';
+                showToast('تم تفعيل وضع الدراسة للعد التصاعدي 📚');
+            } else {
+                wrapper.classList.add('ultra-glass');
+                wrapper.classList.remove('study-focus-card');
+                btn.innerHTML = '<span>وضع الدراسة 📚</span>';
+                btn.classList.replace('from-rose-600', 'from-sky-600');
+                btn.classList.replace('to-red-600', 'to-indigo-600');
+                statsPanel.classList.add('hidden');
+                title.innerText = 'العد التصاعدي';
+                lapsTitle.innerText = 'سجل الجولات';
+                showToast('تم الخروج من وضع الدراسة');
+            }
+        }
+
+        /* ==========================================================================
+           3. العد التنازلي (COUNTDOWN) باستخدام الفارق الزمني الحقيقي Date.now()
+           ========================================================================== */
+        let cdRunning = false;
+        let cdTotalSeconds = 0;
+        let cdRemainingSeconds = 0;
+        let cdEndTimeMs = 0;
+        let cdLastTrackedSec = 0;
+
+        function syncMiniCountdownPreview() {
+            if (cdRunning || cdRemainingSeconds > 0) return;
+            const h = parseInt(document.getElementById('cd-hours').value) || 0;
+            const m = parseInt(document.getElementById('cd-minutes').value) || 0;
+            const s = parseInt(document.getElementById('cd-seconds').value) || 0;
+            document.getElementById('mini-cd-time').innerText = formatCountdown((h * 3600) + (m * 60) + s);
+        }
+
+        function setQuickCountdown(mins, isStudySession = true) {
+            if (cdRunning) resetCountdown();
+            isCurrentSessionBreak = !isStudySession;
+            document.getElementById('cd-hours').value = '00';
+            document.getElementById('cd-minutes').value = String(mins).padStart(2, '0');
+            document.getElementById('cd-seconds').value = '00';
+            syncMiniCountdownPreview();
+            showToast(isStudySession ? `تم ضبط جلسة ${mins} دقيقة` : `تم ضبط استراحة ${mins} دقيقة`);
+        }
+
+        function formatCountdown(totalSec) {
+            const safeSec = Math.max(0, totalSec);
+            const h = Math.floor(safeSec / 3600);
+            const m = Math.floor((safeSec % 3600) / 60);
+            const s = safeSec % 60;
+            return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+
+        function toggleCountdown() {
+            initAudioContext();
+            const btn = document.getElementById('cd-start-btn');
+            const inputContainer = document.getElementById('cd-input-container');
+            const displayContainer = document.getElementById('cd-display-container');
+            const miniBadge = document.getElementById('mini-cd-badge');
+
+            if (!cdRunning) {
+                if (cdRemainingSeconds === 0) {
+                    const h = parseInt(document.getElementById('cd-hours').value) || 0;
+                    const m = parseInt(document.getElementById('cd-minutes').value) || 0;
+                    const s = parseInt(document.getElementById('cd-seconds').value) || 0;
+                    cdTotalSeconds = (h * 3600) + (m * 60) + s;
+
+                    if (cdTotalSeconds <= 0) {
+                        showToast('يرجى إدخال وقت صحيح أكبر من صفر!');
+                        return;
+                    }
+                    cdRemainingSeconds = cdTotalSeconds;
+                }
+
+                cdRunning = true;
+                cdEndTimeMs = Date.now() + (cdRemainingSeconds * 1000);
+                cdLastTrackedSec = cdRemainingSeconds;
+                inputContainer.classList.add('hidden');
+                displayContainer.classList.remove('hidden');
+                miniBadge.classList.remove('hidden');
+                miniBadge.classList.add('flex');
+                updateCountdownUI();
+
+                btn.innerText = 'إيقاف مؤقت';
+                btn.classList.replace('from-red-600', 'from-amber-600');
+                btn.classList.replace('to-red-500', 'to-amber-500');
+            } else {
+                cdRunning = false;
+                cdRemainingSeconds = Math.max(0, Math.ceil((cdEndTimeMs - Date.now()) / 1000));
+                miniBadge.classList.add('hidden');
+                miniBadge.classList.remove('flex');
+                btn.innerText = 'استئناف';
+                btn.classList.replace('from-amber-600', 'from-red-600');
+                btn.classList.replace('to-amber-500', 'to-red-500');
+            }
+        }
+
+        function tickCountdownBackground() {
+            if (!cdRunning) return;
+            const remaining = Math.max(0, Math.ceil((cdEndTimeMs - Date.now()) / 1000));
+
+            if (isCountdownStudyMode && !isCurrentSessionBreak && remaining < cdLastTrackedSec) {
+                addStudySecondsToday(cdLastTrackedSec - remaining);
+            }
+            cdLastTrackedSec = remaining;
+            cdRemainingSeconds = remaining;
+            updateCountdownUI();
+
+            if (cdRemainingSeconds <= 0) {
+                cdRunning = false;
+                if (isCountdownStudyMode && !isCurrentSessionBreak) {
+                    studyHistoryData.completedPomodoros = (studyHistoryData.completedPomodoros || 0) + 1;
+                    saveStudyStats(true);
+                    triggerUltraLoudAlarm('أحسنت! انتهت جلسة الدراسة 📚', 'حان وقت الاستراحة القصيرة الآن');
+                } else {
+                    triggerUltraLoudAlarm('انتهى العد التنازلي! ⏱️', 'لقد انتهى الوقت المحدد للمؤقت');
+                }
+                resetCountdownUIOnly();
+            }
+        }
+
+        function updateCountdownUI() {
+            const formatted = formatCountdown(cdRemainingSeconds);
+            document.getElementById('cd-display').innerText = formatted;
+            document.getElementById('mini-cd-time').innerText = formatted;
+            const percentage = cdTotalSeconds > 0 ? (cdRemainingSeconds / cdTotalSeconds) * 100 : 0;
+            document.getElementById('cd-progress').style.width = `${percentage}%`;
+        }
+
+        function resetCountdownUIOnly() {
+            const btn = document.getElementById('cd-start-btn');
+            const miniBadge = document.getElementById('mini-cd-badge');
+            btn.innerText = 'بدء التنازلي';
+            btn.classList.remove('from-amber-600', 'to-amber-500');
+            btn.classList.add('from-red-600', 'to-red-500');
+            miniBadge.classList.add('hidden');
+            miniBadge.classList.remove('flex');
+            document.getElementById('cd-input-container').classList.remove('hidden');
+            document.getElementById('cd-display-container').classList.add('hidden');
+            syncMiniCountdownPreview();
+        }
+
+        function resetCountdown() {
+            cdRunning = false;
+            cdRemainingSeconds = 0;
+            cdTotalSeconds = 0;
+            cdEndTimeMs = 0;
+            resetCountdownUIOnly();
+        }
+
+        /* ==========================================================================
+           4. العد التصاعدي (STOPWATCH) باستخدام الفارق الزمني الحقيقي Date.now()
+           ========================================================================== */
+        let swInterval = null;
+        let swRunning = false;
+        let swElapsed = 0;
+        let swStartTime = 0;
+        let swLastStudyTickSec = 0;
+        let laps = [];
+
+        function formatStopwatchParts(ms) {
+            const totalSeconds = Math.floor(ms / 1000);
+            const hours = Math.floor(totalSeconds / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const seconds = totalSeconds % 60;
+            const centiseconds = Math.floor((ms % 1000) / 10);
+
+            const hStr = String(hours).padStart(2, '0');
+            const mStr = String(minutes).padStart(2, '0');
+            const sStr = String(seconds).padStart(2, '0');
+            const csStr = String(centiseconds).padStart(2, '0');
+
+            return {
+                plain: `${hStr}:${mStr}:${sStr}.${csStr}`,
+                html: `${hStr}:${mStr}:${sStr}<span class="text-2xl sm:text-3xl text-sky-400">.${csStr}</span>`
+            };
+        }
+
+        function updateStopwatchDisplay() {
+            if (swRunning) {
+                swElapsed = Date.now() - swStartTime;
+                const currentSec = Math.floor(swElapsed / 1000);
+                if (isStopwatchStudyMode && currentSec > swLastStudyTickSec) {
+                    addStudySecondsToday(currentSec - swLastStudyTickSec);
+                }
+                swLastStudyTickSec = currentSec;
+            }
+            const formatted = formatStopwatchParts(swElapsed);
+            document.getElementById('sw-display').innerHTML = formatted.html;
+            document.getElementById('mini-sw-time').innerText = formatted.plain;
+        }
+
+        function toggleStopwatch() {
+            initAudioContext();
+            const btn = document.getElementById('sw-start-btn');
+            const lapBtn = document.getElementById('sw-lap-btn');
+            const miniBadge = document.getElementById('mini-sw-badge');
+
+            if (!swRunning) {
+                swRunning = true;
+                swStartTime = Date.now() - swElapsed;
+                swLastStudyTickSec = Math.floor(swElapsed / 1000);
+                miniBadge.classList.remove('hidden');
+                miniBadge.classList.add('flex');
+
+                swInterval = setInterval(updateStopwatchDisplay, 35);
+
+                btn.innerText = 'إيقاف مؤقت';
+                btn.classList.replace('bg-sky-600', 'bg-amber-600');
+                btn.classList.replace('hover:bg-sky-500', 'hover:bg-amber-500');
+                lapBtn.disabled = false;
+            } else {
+                swRunning = false;
+                swElapsed = Date.now() - swStartTime;
+                clearInterval(swInterval);
+                miniBadge.classList.add('hidden');
+                miniBadge.classList.remove('flex');
+                btn.innerText = 'استئناف';
+                btn.classList.replace('bg-amber-600', 'bg-sky-600');
+                btn.classList.replace('hover:bg-amber-500', 'hover:bg-sky-500');
+                lapBtn.disabled = true;
+            }
+        }
+
+        function recordLap() {
+            if (!swRunning) return;
+            laps.unshift(Date.now() - swStartTime);
+            renderLaps();
+        }
+
+        function renderLaps() {
+            const list = document.getElementById('sw-laps-list');
+            document.getElementById('lap-count').innerText = `${laps.length} جولات`;
+
+            if (laps.length === 0) {
+                list.innerHTML = `<div class="text-center text-xs text-gray-300 py-4 bg-slate-950/35 rounded-2xl border border-white/10">اضغط على "جولة" أثناء التشغيل لتسجيل التوقيت</div>`;
+                return;
+            }
+
+            list.innerHTML = laps.map((lapTime, index) => {
+                const lapNum = laps.length - index;
+                const label = isStopwatchStudyMode ? `فترة تركيز #${lapNum}` : `جولة #${lapNum}`;
+                return `
+                    <div class="flex items-center justify-between bg-slate-950/50 border border-white/15 px-3.5 py-2 rounded-xl text-xs sm:text-sm">
+                        <span class="text-sky-400 font-bold">${label}</span>
+                        <span class="font-mono font-bold text-white tabular-nums" dir="ltr">${formatStopwatchParts(lapTime).plain}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function resetStopwatch() {
+            swRunning = false;
+            clearInterval(swInterval);
+            swElapsed = 0;
+            swStartTime = 0;
+            swLastStudyTickSec = 0;
+            laps = [];
+            updateStopwatchDisplay();
+
+            const miniBadge = document.getElementById('mini-sw-badge');
+            miniBadge.classList.add('hidden');
+            miniBadge.classList.remove('flex');
+
+            const btn = document.getElementById('sw-start-btn');
+            btn.innerText = 'بدء';
+            btn.classList.remove('bg-amber-600', 'hover:bg-amber-500');
+            btn.classList.add('bg-sky-600', 'hover:bg-sky-500');
+            document.getElementById('sw-lap-btn').disabled = true;
+            renderLaps();
+        }
+
+        /* ==========================================================================
+           5. المنبه الذكي (ALARM)
+           ========================================================================== */
+        const STORAGE_ALARMS_KEY = 'bmw_timer_alarms_v4';
+        let alarms = JSON.parse(localStorage.getItem(STORAGE_ALARMS_KEY)) || [
+            { id: 1, time: '07:00', label: 'الاستيقاظ الصباحي', active: false },
+            { id: 2, time: '14:30', label: 'موعد الدراسة', active: true }
+        ];
+        let lastTriggeredAlarmMinute = '';
+
+        function saveAlarmsToStorage() {
+            localStorage.setItem(STORAGE_ALARMS_KEY, JSON.stringify(alarms));
+        }
+
+        function setDefaultAlarmInput() {
+            const nextMin = new Date(Date.now() + 60000);
+            const h = String(nextMin.getHours()).padStart(2, '0');
+            const m = String(nextMin.getMinutes()).padStart(2, '0');
+            document.getElementById('alarm-time-input').value = `${h}:${m}`;
+        }
+        setDefaultAlarmInput();
+
+        function addAlarm() {
+            initAudioContext();
+            const timeVal = document.getElementById('alarm-time-input').value;
+            const labelVal = document.getElementById('alarm-label-input').value.trim();
+
+            if (!timeVal) {
+                showToast('يرجى اختيار وقت المنبه أولاً!');
+                return;
+            }
+
+            alarms.push({
+                id: Date.now(),
+                time: timeVal,
+                label: labelVal || 'منبه صوتي عالي',
+                active: true
+            });
+            alarms.sort((a, b) => a.time.localeCompare(b.time));
+            saveAlarmsToStorage();
+            document.getElementById('alarm-label-input').value = '';
+            renderAlarms();
+            showToast(`تم ضبط المنبه على الساعة ${timeVal}`);
+        }
+
+        function toggleAlarmStatus(id) {
+            initAudioContext();
+            alarms = alarms.map(a => a.id === id ? { ...a, active: !a.active } : a);
+            saveAlarmsToStorage();
+            renderAlarms();
+        }
+
+        function deleteAlarm(id) {
+            alarms = alarms.filter(a => a.id !== id);
+            saveAlarmsToStorage();
+            renderAlarms();
+            showToast('تم حذف المنبه');
+        }
+
+        function renderAlarms() {
+            const list = document.getElementById('alarms-list');
+            const activeAlarms = alarms.filter(a => a.active);
+
+            document.getElementById('alarms-count').innerText = `${alarms.length} منبهات`;
+            document.getElementById('mini-alarm-badge').innerText = `${activeAlarms.length} مفعّل`;
+
+            if (activeAlarms.length > 0) {
+                document.getElementById('mini-alarm-next').innerText = `القادم: ${activeAlarms[0].time}`;
+            } else {
+                document.getElementById('mini-alarm-next').innerText = 'لا يوجد منبه مفعّل';
+            }
+
+            if (alarms.length === 0) {
+                list.innerHTML = `<div class="text-center py-8 bg-slate-950/35 rounded-2xl border border-white/15 text-gray-200 text-xs">لا توجد منبهات مضافة حالياً.</div>`;
+                return;
+            }
+
+            list.innerHTML = alarms.map(alarm => `
+                <div class="flex items-center justify-between p-3.5 rounded-2xl border transition-all ${alarm.active ? 'bg-slate-950/60 border-amber-400/50 shadow' : 'bg-slate-950/30 border-white/10 opacity-65'}">
+                    <div class="flex items-center gap-3">
+                        <div class="text-2xl font-extrabold font-mono tabular-nums ${alarm.active ? 'text-white' : 'text-gray-300'}" dir="ltr">
+                            ${alarm.time}
+                        </div>
+                        <div>
+                            <div class="text-xs sm:text-sm font-bold ${alarm.active ? 'text-amber-300' : 'text-gray-300'}">${alarm.label}</div>
+                            <div class="text-[11px] text-gray-300">${alarm.active ? 'مفعّل • صوت عالي جداً' : 'متوقف'}</div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2.5">
+                        <button onclick="toggleAlarmStatus(${alarm.id})" class="w-12 h-7 rounded-full p-1 transition-colors cursor-pointer ${alarm.active ? 'bg-amber-500' : 'bg-gray-600'}">
+                            <div class="w-5 h-5 rounded-full bg-white shadow transform transition-transform ${alarm.active ? '-translate-x-5' : 'translate-x-0'}"></div>
+                        </button>
+                        <button onclick="deleteAlarm(${alarm.id})" class="p-1.5 rounded-xl bg-red-500/20 hover:bg-red-500/40 text-red-300 cursor-pointer" title="حذف">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        /* ==========================================================================
+           6. شريط الصلاة القادمة الذكي (تنبيه قبل 15 دقيقة و 5 دقائق + أذان تلقائي)
+           ========================================================================== */
+        let autoAdhanMasterEnabled = JSON.parse(localStorage.getItem('bmw_auto_adhan_master') ?? 'true');
+
+        let prayerTimesData = [
+            { key: 'Fajr', name: 'الفجر', time: '05:05' },
+            { key: 'Dhuhr', name: 'الظهر', time: '11:36' },
+            { key: 'Asr', name: 'العصر', time: '14:21' },
+            { key: 'Maghrib', name: 'المغرب', time: '16:40' },
+            { key: 'Isha', name: 'العشاء', time: '18:05' }
+        ];
+
+        let lastTriggeredAdhanMinute = '';
+        let notified15MinPrayerKey = '';
+        let notified5MinPrayerKey = '';
+
+        function formatTime12Ar(time24) {
+            const [hhStr, mmStr] = time24.split(':');
+            const h24 = parseInt(hhStr, 10);
+            const h12 = h24 % 12 || 12;
+            const suffix = h24 >= 12 ? 'م' : 'ص';
+            return `${String(h12).padStart(2, '0')}:${mmStr} ${suffix}`;
+        }
+
+        function updateAutoAdhanButtonUI() {
+            const btn = document.getElementById('toggle-auto-adhan-btn');
+            if (!btn) return;
+            if (autoAdhanMasterEnabled) {
+                btn.innerText = '🔔 الأذان مفعّل';
+                btn.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-600/45 hover:bg-emerald-500/70 border border-emerald-400/40 text-emerald-200 cursor-pointer transition-all';
+            } else {
+                btn.innerText = '🔕 الأذان صامت';
+                btn.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-gray-700/60 hover:bg-gray-600/70 border border-white/20 text-gray-300 cursor-pointer transition-all';
+            }
+        }
+
+        function toggleAutoAdhanMaster() {
+            initAudioContext();
+            autoAdhanMasterEnabled = !autoAdhanMasterEnabled;
+            localStorage.setItem('bmw_auto_adhan_master', JSON.stringify(autoAdhanMasterEnabled));
+            updateAutoAdhanButtonUI();
+            showToast(autoAdhanMasterEnabled ? 'تم تفعيل الأذان التلقائي للصلاة القادمة 🕌' : 'تم كتم الأذان التلقائي');
+        }
+
+        async function fetchPrayerTimesForAmman() {
+            try {
+                const today = new Date();
+                const dd = String(today.getDate()).padStart(2, '0');
+                const mm = String(today.getMonth() + 1).padStart(2, '0');
+                const yyyy = today.getFullYear();
+
+                const res = await fetch(`https://api.aladhan.com/v1/timingsByCity/${dd}-${mm}-${yyyy}?city=Amman&country=Jordan&method=4`);
+                const json = await res.json();
+                if (json && json.data && json.data.timings) {
+                    const t = json.data.timings;
+                    const clean = (s) => s.split(' ')[0].trim();
+                    prayerTimesData = [
+                        { key: 'Fajr', name: 'الفجر', time: clean(t.Fajr) },
+                        { key: 'Dhuhr', name: 'الظهر', time: clean(t.Dhuhr) },
+                        { key: 'Asr', name: 'العصر', time: clean(t.Asr) },
+                        { key: 'Maghrib', name: 'المغرب', time: clean(t.Maghrib) },
+                        { key: 'Isha', name: 'العشاء', time: clean(t.Isha) }
+                    ];
+                }
+            } catch (e) {}
+        }
+
+        function getNextPrayerInfo(now) {
+            const nowSeconds = (now.getHours() * 3600) + (now.getMinutes() * 60) + now.getSeconds();
+
+            for (let p of prayerTimesData) {
+                const [ph, pm] = p.time.split(':').map(Number);
+                const pSeconds = (ph * 3600) + (pm * 60);
+                if (pSeconds > nowSeconds) {
+                    return { prayer: p, remainingSeconds: pSeconds - nowSeconds };
+                }
+            }
+
+            const fajr = prayerTimesData[0];
+            const [fh, fm] = fajr.time.split(':').map(Number);
+            const fajrSeconds = (fh * 3600) + (fm * 60);
+            const remainingToMidnight = (24 * 3600) - nowSeconds;
+            return { prayer: fajr, remainingSeconds: remainingToMidnight + fajrSeconds };
+        }
+
+        function updateClockAndPrayers() {
+            const now = new Date();
+            const h24 = now.getHours();
+            const h12 = h24 % 12 || 12;
+            const ampm = h24 >= 12 ? 'م' : 'ص';
+
+            const h24Str = String(h24).padStart(2, '0');
+            const h12Str = String(h12).padStart(2, '0');
+            const mStr = String(now.getMinutes()).padStart(2, '0');
+            const sStr = String(now.getSeconds()).padStart(2, '0');
+
+            document.getElementById('home-big-clock').innerText = `${h12Str}:${mStr}:${sStr}`;
+            document.getElementById('home-ampm').innerText = ampm;
+
+            try {
+                const gregorian = now.toLocaleDateString('ar-JO', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+                const hijri = now.toLocaleDateString('ar-SA-u-ca-islamic', { year: 'numeric', month: 'long', day: 'numeric' });
+                document.getElementById('home-date-display').innerText = `${gregorian} • ${hijri}`;
+            } catch (e) {}
+
+            // تحديث شريط الصلاة القادمة
+            const nextInfo = getNextPrayerInfo(now);
+            document.getElementById('home-next-prayer-name').innerText = nextInfo.prayer.name;
+            document.getElementById('home-next-prayer-time').innerText = formatTime12Ar(nextInfo.prayer.time);
+
+            // إظهار شارة العد التنازلي البارزة فقط عندما يتبقى 15 دقيقة (900 ثانية) أو أقل
+            const soonBadge = document.getElementById('prayer-soon-alert-badge');
+            const soonRemEl = document.getElementById('prayer-soon-remaining');
+            const remSec = nextInfo.remainingSeconds;
+
+            if (remSec > 0 && remSec <= 900) {
+                const remMin = Math.floor(remSec / 60);
+                const remS = remSec % 60;
+                soonRemEl.innerText = `${String(remMin).padStart(2, '0')}:${String(remS).padStart(2, '0')}`;
+                soonBadge.classList.remove('hidden');
+                soonBadge.classList.add('inline-flex');
+
+                if (remSec <= 300) {
+                    soonBadge.classList.replace('bg-amber-500', 'bg-red-500');
+                    soonBadge.classList.replace('text-slate-950', 'text-white');
+                } else {
+                    soonBadge.classList.replace('bg-red-500', 'bg-amber-500');
+                    soonBadge.classList.replace('text-white', 'text-slate-950');
+                }
+
+                const todayPrayerId = `${getLocalDateKey(0)}_${nextInfo.prayer.key}`;
+                if (remSec <= 900 && remSec > 895 && notified15MinPrayerKey !== todayPrayerId) {
+                    notified15MinPrayerKey = todayPrayerId;
+                    showToast(`🕌 باقي 15 دقيقة على أذان ${nextInfo.prayer.name}`);
+                    sendSystemNotification(`اقترب موعد صلاة ${nextInfo.prayer.name}`, `باقي 15 دقيقة على الأذان (${formatTime12Ar(nextInfo.prayer.time)})`);
+                }
+                if (remSec <= 300 && remSec > 295 && notified5MinPrayerKey !== todayPrayerId) {
+                    notified5MinPrayerKey = todayPrayerId;
+                    showToast(`⏰ باقي 5 دقائق فقط على أذان ${nextInfo.prayer.name}!`);
+                    sendSystemNotification(`تنبيه: باقي 5 دقائق على صلاة ${nextInfo.prayer.name}`, `يؤذن الساعة ${formatTime12Ar(nextInfo.prayer.time)}`);
+                }
+            } else {
+                soonBadge.classList.add('hidden');
+                soonBadge.classList.remove('inline-flex');
+            }
+
+            // فحص المنبهات والأذان التلقائي في الخلفية
+            const currentHM = `${h24Str}:${mStr}`;
+            if (now.getSeconds() <= 2) {
+                if (lastTriggeredAlarmMinute !== currentHM) {
+                    alarms.forEach(alarm => {
+                        if (alarm.active && alarm.time === currentHM) {
+                            lastTriggeredAlarmMinute = currentHM;
+                            triggerUltraLoudAlarm(`منبه: ${alarm.time} ⏰`, alarm.label || 'حان الآن موعد المنبه!');
+                        }
+                    });
+                }
+
+                if (autoAdhanMasterEnabled && lastTriggeredAdhanMinute !== currentHM) {
+                    prayerTimesData.forEach(p => {
+                        if (p.time === currentHM) {
+                            lastTriggeredAdhanMinute = currentHM;
+                            triggerAdhanSound(`حان الآن موعد أذان ${p.name} 🕌`, `الله أكبر، الله أكبر (${formatTime12Ar(p.time)})`);
+                        }
+                    });
+                }
+            }
+        }
+
+        /* ==========================================================================
+           7. محرك الخلفية (WEB WORKER HEARTBEAT) كل 250ms لضمان دقة العمل في الخلفية
+           ========================================================================== */
+        function startBackgroundWorkerHeartbeat() {
+            const workerCode = `
+                setInterval(() => {
+                    postMessage('tick');
+                }, 250);
+            `;
+            try {
+                const blob = new Blob([workerCode], { type: 'application/javascript' });
+                const workerUrl = URL.createObjectURL(blob);
+                const bgWorker = new Worker(workerUrl);
+
+                let tickCounter = 0;
+                bgWorker.onmessage = function() {
+                    tickCounter++;
+                    if (swRunning) updateStopwatchDisplay();
+                    if (tickCounter % 4 === 0) {
+                        updateClockAndPrayers();
+                        tickCountdownBackground();
+                    }
+                };
+            } catch (e) {
+                setInterval(() => {
+                    updateClockAndPrayers();
+                    tickCountdownBackground();
+                }, 1000);
+            }
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) {
+                updateClockAndPrayers();
+                tickCountdownBackground();
+                if (swRunning) updateStopwatchDisplay();
+            }
+        });
+
+        // تهيئة التطبيق عند التحميل
+        updateAutoAdhanButtonUI();
+        updateStudyStatsUI();
+        syncMiniCountdownPreview();
+        renderAlarms();
+        updateClockAndPrayers();
+        fetchPrayerTimesForAmman();
+        startBackgroundWorkerHeartbeat();
+    </script>
+</body>
+</html>
